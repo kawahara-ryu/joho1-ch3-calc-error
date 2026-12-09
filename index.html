@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>限界ポンコツ電卓 ～コンピュータの言い訳裁判所～ | 高校「情報I」第3章 体験ラボ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./lego-suite.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- 法廷ガベル閃光＆コールアウト -->
+    <div id="gavel-flash" class="gavel-flash" aria-hidden="true"></div>
+    <div id="judge-callout" class="judge-callout" aria-live="polite">
+        <div id="judge-main" class="judge-main">🔨 異議あり!!</div>
+        <div id="judge-sub" class="judge-sub">+350 PT</div>
+    </div>
+
+    <div class="court-shell">
+        <!-- 法廷ステータス＆電卓HUD -->
+        <header class="court-hud">
+            <div class="hud-left">
+                <span class="court-pill">⚖️ COURT // CH.3</span>
+                <div class="hud-title-wrap">
+                    <div class="hud-title">限界ポンコツ電卓 ～コンピュータの言い訳裁判所～</div>
+                    <div class="hud-specs mono">丸め・桁落ち・情報落ち・桁あふれ・IEEE754浮動小数点</div>
+                </div>
+            </div>
+
+            <div class="hud-meters">
+                <div class="hud-stat">
+                    <small>SCORE</small>
+                    <strong id="hud-score" class="mono">0</strong>
+                </div>
+                <div class="hud-stat">
+                    <small>TRIAL</small>
+                    <strong id="hud-progress" class="mono">0 / 4</strong>
+                </div>
+                <div class="hud-stat role-stat">
+                    <small>RANK</small>
+                    <strong id="hud-job">時給1,100円 傍聴アルバイト</strong>
+                </div>
+            </div>
+
+            <nav class="hud-actions" aria-label="法廷ツール">
+                <button type="button" class="hud-btn" id="btn-to-title">🏠 表紙</button>
+                <button type="button" class="hud-btn btn-gold" id="btn-open-mock">📋 共通テスト演習</button>
+                <button type="button" class="hud-btn btn-pink" id="btn-open-hub">🔥 特訓＆推し</button>
+                <button type="button" class="hud-btn" id="btn-open-memo">📝 メモ</button>
+                <button type="button" class="hud-btn" id="btn-open-proj">📺 投影</button>
+                <button type="button" class="hud-btn" id="btn-open-guide">📖 虎の巻</button>
+                <button type="button" class="hud-btn" id="btn-toggle-bgm">🎵 BGM:OFF</button>
+                <button type="button" class="hud-btn is-on" id="btn-toggle-se">🔊 SE:ON</button>
+            </nav>
+        </header>
+
+        <!-- ========== 1. タイトル画面 ========== -->
+        <section id="screen-title" class="screen active">
+            <div class="title-card">
+                <div class="title-visual-col">
+                    <div class="court-frame">
+                        <span class="case-badge mono">CASE #0101 // 8-DIGIT CALCULATOR</span>
+                        <img src="./calc_court_hero.jpg" alt="虚無柴犬弁護人と無気力ハムスター裁判長の言い訳裁判所" class="hero-img">
+                    </div>
+
+                    <div class="mascot-talk">
+                        <div class="avatar-ring">
+                            <img src="./calc_shiba_avatar.jpg" alt="虚無柴犬弁護人" class="avatar-img">
+                            <span class="avatar-acc js-char-acc"></span>
+                        </div>
+                        <div class="talk-bubble">
+                            <div class="talk-name">🐕 言い訳弁護人・虚無柴犬（<span class="js-char-job">時給1,100円 傍聴アルバイト</span>）</div>
+                            <p>「1.2 − 1.1 が 0.1 にならないのは仕様だワン…早く4公判さばいてコタツで14時間寝たいワン…」</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="title-info-col">
+                    <div class="tag-row">
+                        <span class="tag-pill green">✂️ 丸め誤差</span>
+                        <span class="tag-pill gold">📉 桁落ち・情報落ち</span>
+                        <span class="tag-pill red">💥 桁あふれ＆浮動小数</span>
+                    </div>
+                    <h1 class="main-logo">
+                        <span class="logo-sub">高校「情報I」第3章 体験シミュレーター＆演習</span>
+                        限界ポンコツ電卓<br><span class="court-gradient">コンピュータの言い訳裁判所</span>
+                    </h1>
+                    <p class="lead-copy">
+                        ハサミ切断・自信崩壊ゲージ・巨大数の飲み込み・9桁あふれ落下を<strong>ポンコツ電卓LCDで実演体験</strong>！2025共通テスト模試（2進小数丸め＆浮動小数点）も一撃攻略！
+                    </p>
+
+                    <button type="button" class="cta-start pulse-glow" id="btn-start-trial">
+                        🔨 開廷！ポンコツ電卓の言い訳を裁く（全4公判）
+                    </button>
+
+                    <div class="title-quick-grid">
+                        <button type="button" class="quick-btn gold" id="btn-title-mock">📋 共通テスト演習(2類題)</button>
+                        <button type="button" class="quick-btn pink" id="btn-title-redpen">🖍️ 勘違い赤ペン添削</button>
+                        <button type="button" class="quick-btn cyan" id="btn-title-speed">⚡ 60秒スピード検定</button>
+                        <button type="button" class="quick-btn lime" id="btn-title-wardrobe">👗 着せ替え＆実績</button>
+                    </div>
+
+                    <div class="title-mini-note">
+                        <span>🎯 教科書p.27＋2025共テ模試(丸め・2の補数・IEEE754)対応</span>
+                        <span>🎵 BGM: 魔王魂</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 2. メイン体験法廷画面 ========== -->
+        <section id="screen-trial" class="screen">
+            <div class="stage-tabs" role="tablist">
+                <button type="button" class="stage-tab active" data-stage="1" id="tab-stage-1">
+                    <span class="st-num">1</span>
+                    <span class="st-lbl">丸め誤差(ハサミ)</span>
+                    <span class="st-mark" id="mark-s1">未</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="2" id="tab-stage-2">
+                    <span class="st-num">2</span>
+                    <span class="st-lbl">桁落ち(自信崩壊)</span>
+                    <span class="st-mark" id="mark-s2">未</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="3" id="tab-stage-3">
+                    <span class="st-num">3</span>
+                    <span class="st-lbl">情報落ち(吸収)</span>
+                    <span class="st-mark" id="mark-s3">未</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="4" id="tab-stage-4">
+                    <span class="st-num">4</span>
+                    <span class="st-lbl">桁あふれ(爆発)</span>
+                    <span class="st-mark" id="mark-s4">未</span>
+                </button>
+            </div>
+
+            <div class="trial-workspace">
+                <!-- 左ペイン：証拠品レトロポンコツ電卓＆LCD実演モニター -->
+                <div class="trial-left">
+                    <div class="calc-chassis" id="calc-chassis">
+                        <div class="calc-brand-bar">
+                            <span class="calc-brand mono">PONKOTSU-8X // EVIDENCE</span>
+                            <div class="solar-panel" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                            <span id="lcd-mode-badge" class="lcd-badge mono">CASE 1: ROUNDING</span>
+                        </div>
+
+                        <!-- LCD画面コンテナ（各ステージ専用表示を切替） -->
+                        <div class="lcd-bezel">
+                            <!-- LCD STAGE 1: 丸め誤差 -->
+                            <div class="lcd-view active" id="lcd-stage-1">
+                                <div class="lcd-top-row mono"><span>DEC ➔ BIN (2進小数)</span><span id="s1-status-tag">待機中</span></div>
+                                <div class="lcd-main-val mono" id="s1-display">1.2 - 1.1 = ?</div>
+                                <div class="lcd-stream-box">
+                                    <div class="lcd-stream-label mono">0.1(10進) の2進展開：</div>
+                                    <div class="lcd-binary-tape mono" id="s1-binary-tape">［＝ ボタンを押して計算を実行］</div>
+                                </div>
+                                <div class="lcd-note-line" id="s1-lcd-note">💡 まず「＝」で計算し、暴走する無限2進数をハサミで切ろう！</div>
+                            </div>
+
+                            <!-- LCD STAGE 2: 桁落ち誤差 -->
+                            <div class="lcd-view" id="lcd-stage-2">
+                                <div class="lcd-top-row mono"><span>有効数字(自信)ゲージ</span><span id="s2-gauge-num">4桁 (MAX)</span></div>
+                                <div class="lcd-gauge-bars" id="s2-gauge-bars">
+                                    <div class="g-bar on"></div><div class="g-bar on"></div><div class="g-bar on"></div><div class="g-bar on"></div>
+                                </div>
+                                <div class="lcd-align-math mono">
+                                    <div><span>&nbsp;12.34</span><small>(有効数字 4桁)</small></div>
+                                    <div><span>-12.33</span><small>(有効数字 4桁)</small></div>
+                                    <div class="lcd-hr"></div>
+                                    <div id="s2-result-row"><span>&nbsp;?.??</span><small>［＝ を押して計算］</small></div>
+                                </div>
+                                <div class="lcd-note-line" id="s2-lcd-note">💡 近い値どうしの引き算で、上の桁がゴッソリ消える瞬間を目撃！</div>
+                            </div>
+
+                            <!-- LCD STAGE 3: 情報落ち -->
+                            <div class="lcd-view" id="lcd-stage-3">
+                                <div class="lcd-top-row mono"><span>有効数字 4桁レジスタ</span><span id="s3-status-tag">待機中</span></div>
+                                <div class="lcd-main-val mono" id="s3-display">10000 + 0.005 = ?</div>
+                                <div class="digit-slots mono" id="s3-digit-slots">
+                                    <span class="d-slot keep">1</span><span class="d-slot keep">0</span><span class="d-slot keep">0</span><span class="d-slot keep">0</span><span class="d-slot drop">0</span><span class="d-slot dot">.</span><span class="d-slot drop">0</span><span class="d-slot drop">0</span><span class="d-slot drop">5</span>
+                                </div>
+                                <div class="lcd-note-line" id="s3-lcd-note">💡 緑4マスしか入らない！大きい数＋小さい数を足すとどうなる？</div>
+                            </div>
+
+                            <!-- LCD STAGE 4: オーバーフロー＆アンダーフロー -->
+                            <div class="lcd-view" id="lcd-stage-4">
+                                <div class="lcd-top-row mono"><span>8桁上限・下限テスト</span><span id="s4-status-tag">MAX 8 DIGITS</span></div>
+                                <div class="lcd-main-val mono" id="s4-display">12345678 × 11</div>
+                                <div class="s4-meter-row mono">
+                                    <div class="s4-pill" id="s4-ov-pill">💥 オーバーフロー：未実験</div>
+                                    <div class="s4-pill" id="s4-un-pill">🕳️ アンダーフロー：未実験</div>
+                                </div>
+                                <div class="lcd-note-line" id="s4-lcd-note">💡 「最大値超え」と「最小値未満」の両方を実験して違いを比べよう！</div>
+                            </div>
+                        </div>
+
+                        <!-- 電卓 物理実行キー帯 -->
+                        <div class="calc-keypad" id="calc-keypad">
+                            <!-- JSでステージ別キーをマウント -->
+                        </div>
+                    </div>
+
+                    <!-- 柴犬弁護人＆ハムスター裁判長の脱力法廷コメント -->
+                    <div class="lab-talk">
+                        <div class="avatar-ring sm">
+                            <img src="./calc_shiba_avatar.jpg" alt="虚無柴犬弁護人" class="avatar-img">
+                            <span class="avatar-acc js-char-acc"></span>
+                        </div>
+                        <div class="lab-talk-txt" id="lab-mascot-msg">
+                            まずは電卓の「＝」キーを押して、コンピュータがどんな言い訳をするか聞いてみるワン！
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右ペイン：公判指令＆確認クイズコンソール -->
+                <div class="trial-right">
+                    <!-- STAGE 1 パネル -->
+                    <div class="ctrl-panel active" id="panel-stage-1">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">第1公判 // 丸め誤差</span>
+                                <strong>0.1 の無限2進ループをハサミで切断せよ！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                左の電卓で <code>＝</code> を押し、無限に続く2進数 <code>0.000110011...</code> を <strong>✂️ ハサミで丸める</strong> と、なぜ <code>0.0999...</code> にズレるか一発で分かるぞ！
+                            </p>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row">
+                                <label>🔍 おまけ実験：2進有限小数チェッカー（タップで変換）</label>
+                            </div>
+                            <div class="checker-btns" id="s1-checker-btns">
+                                <button type="button" class="chk-mini-btn" data-dec="0.5">0.5</button>
+                                <button type="button" class="chk-mini-btn" data-dec="0.25">0.25</button>
+                                <button type="button" class="chk-mini-btn" data-dec="0.625">0.625</button>
+                                <button type="button" class="chk-mini-btn" data-dec="0.1">0.1</button>
+                                <button type="button" class="chk-mini-btn" data-dec="0.2">0.2</button>
+                            </div>
+                            <div class="checker-readout mono" id="s1-checker-read">👆 2進数でピタッと止まる数と、無限に続く数を見比べてみよう！</div>
+                        </div>
+
+                        <div class="check-card" id="s1-quiz-card">
+                            <div class="check-q" id="s1-quiz-q">🔒 まず左の電卓で「＝」→「✂️ ハサミで丸める」を実行しよう！</div>
+                            <div class="check-opts" id="s1-quiz-opts"></div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 2 パネル -->
+                    <div class="ctrl-panel" id="panel-stage-2">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">第2公判 // 桁落ち誤差</span>
+                                <strong>近い値の引き算で有効数字が崩壊する瞬間を目撃！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                左の電卓で <code>12.34 - 12.33</code> を実行！上の桁が打ち消し合って<strong>有効数字（自信）が4桁→1桁</strong>に激減するぞ！
+                            </p>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row">
+                                <label>🔬 真値とのズレ比較（教科書p.27 注釈リアル事例）</label>
+                                <button type="button" class="mini-toggle" id="btn-s2-true-cmp">📊 真値 12.344 − 12.325 を表示</button>
+                            </div>
+                            <div class="checker-readout mono" id="s2-true-read">丸め前の真値：12.344 − 12.325 ＝ 0.019（電卓の 0.01 と約2倍もズレる！）</div>
+                        </div>
+
+                        <div class="check-card" id="s2-quiz-card">
+                            <div class="check-q" id="s2-quiz-q">🔒 まず左の電卓で「＝」を押して自信ゲージの崩壊を確認しよう！</div>
+                            <div class="check-opts" id="s2-quiz-opts"></div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 3 パネル -->
+                    <div class="ctrl-panel" id="panel-stage-3">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">第3公判 // 情報落ち（超頻出！）</span>
+                                <strong>大きい数に小さい数を足すと丸ごと消える事件！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                有効数字4桁の電卓で <code>10000 + 0.005</code> を実行してみよう。桁合わせの枠からあふれた小さい数が<strong>跡形もなく無視される</strong>ぞ！
+                            </p>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row">
+                                <label>🛡️ 情報落ちを防ぐプロの回避テクニック</label>
+                            </div>
+                            <div class="checker-readout" id="s3-avoid-read">
+                                ❌ ダメな順：<code>10000 + 0.005 + 0.005 + ...</code> → 毎回消えて 10000 のまま！<br>
+                                ✅ 正しい順：<strong>小さい数どうしを先に足し合わせて大きくしてから</strong>巨大数に足す！
+                            </div>
+                        </div>
+
+                        <div class="check-card" id="s3-quiz-card">
+                            <div class="check-q" id="s3-quiz-q">🔒 まず左の電卓で「＝ 情報落ちを実行」を押して飲み込みを確認しよう！</div>
+                            <div class="check-opts" id="s3-quiz-opts"></div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 4 パネル -->
+                    <div class="ctrl-panel" id="panel-stage-4">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">第4公判 // 桁あふれ誤差</span>
+                                <strong>オーバーフロー爆発 ＆ アンダーフロー消滅を両方実験！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                左の電卓で<strong>① 最大値超え（<code>12345678 × 11</code>）</strong>と<strong>② 最小値未満（<code>0.002 × 0.000001</code>）</strong>の両方を実行して判決を下せ！
+                            </p>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row">
+                                <label>⚠️ 2025共テ模試トラップ：2の補数でもオーバーフロー！</label>
+                            </div>
+                            <div class="checker-readout mono">
+                                4bit 2の補数（範囲 -8〜+7）で 3(0011) + 6(0110) = 1001 ➔ 最上位が1になり「-7」へ反転！
+                            </div>
+                        </div>
+
+                        <div class="check-card" id="s4-quiz-card">
+                            <div class="check-q" id="s4-quiz-q">🔒 まず左の電卓で「爆発(オーバー)」と「消滅(アンダー)」を両方押そう！（0/2）</div>
+                            <div class="check-opts" id="s4-quiz-opts"></div>
+                        </div>
+                    </div>
+
+                    <div class="stage-footer-bar">
+                        <button type="button" class="footer-nav-btn" id="btn-prev-stage">◀ 前の公判</button>
+                        <button type="button" class="footer-nav-btn primary" id="btn-next-stage">第2公判へ進む ▶</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 3. クリア＆認定免許証画面 ========== -->
+        <section id="screen-clear" class="screen">
+            <div class="clear-wrap">
+                <div class="clear-top-grid">
+                    <div class="clear-banner-col">
+                        <img src="./calc_court_clear.jpg" alt="虚無柴犬弁護人とハムスター裁判長の判決完了祝賀" class="clear-hero-img">
+                        <div class="clear-quote">
+                            「全4公判の誤差を完全論破したワン…名誉裁判長トロフィーより今すぐ温かいコタツで14時間爆睡したいワン…」
+                        </div>
+                        <div id="stamp-synced-chip" class="stamp-chip"></div>
+                    </div>
+                    <div class="clear-license-col">
+                        <div id="clear-license-slot"></div>
+                    </div>
+                </div>
+
+                <div class="clear-actions-row">
+                    <button type="button" class="quick-btn gold" id="btn-clear-mock">📋 共通テスト演習(2類題)に挑戦！</button>
+                    <button type="button" class="quick-btn pink" id="btn-clear-redpen">🖍️ 勘違い答案・赤ペン添削</button>
+                    <button type="button" class="quick-btn cyan" id="btn-clear-speed">⚡ 60秒スピード検定</button>
+                    <button type="button" class="quick-btn lime" id="btn-clear-back">🔁 法廷に戻って再実験</button>
+                </div>
+
+                <div id="clear-karte-slot"></div>
+                <div id="clear-passcode-slot"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="./lego-ui.js"></script>
+    <script src="./lego-suite.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
