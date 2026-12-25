@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#172554"/>
+  <!-- 4-slot calculator display overflowing a yellow cube off the left -->
+  <rect x="190" y="54" width="370" height="110" rx="20" fill="#0F172A" stroke="#000" stroke-width="6"/>
+  <rect x="218" y="76" width="72" height="66" rx="10" fill="#22D3EE" stroke="#000" stroke-width="4"/>
+  <rect x="299" y="76" width="72" height="66" rx="10" fill="#22D3EE" stroke="#000" stroke-width="4"/>
+  <rect x="380" y="76" width="72" height="66" rx="10" fill="#22D3EE" stroke="#000" stroke-width="4"/>
+  <rect x="461" y="76" width="72" height="66" rx="10" fill="#22D3EE" stroke="#000" stroke-width="4"/>
+  <text x="254" y="122" font-family="Consolas,monospace" font-size="34" font-weight="900" fill="#000" text-anchor="middle">0</text>
+  <text x="335" y="122" font-family="Consolas,monospace" font-size="34" font-weight="900" fill="#000" text-anchor="middle">0</text>
+  <text x="416" y="122" font-family="Consolas,monospace" font-size="34" font-weight="900" fill="#000" text-anchor="middle">0</text>
+  <text x="497" y="122" font-family="Consolas,monospace" font-size="34" font-weight="900" fill="#000" text-anchor="middle">0</text>
+  <!-- Overflowing yellow cube falling off left -->
+  <path d="M180,96 Q128,84 108,162" fill="none" stroke="#F43F5E" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <g transform="translate(56,154) rotate(-22)">
+    <rect x="0" y="0" width="76" height="68" rx="12" fill="#FACC15" stroke="#000" stroke-width="5"/>
+    <text x="38" y="47" font-family="Consolas,monospace" font-size="36" font-weight="900" fill="#000" text-anchor="middle">1</text>
+  </g>
+  <polygon points="104,242 128,232 146,246 122,258" fill="#FACC15" opacity="0.6"/>
+  <!-- Chikuwa & Cat watching deadpan -->
+  <g transform="translate(260,194)">
+    <rect x="20" y="20" width="66" height="114" rx="22" fill="#E6A15C" stroke="#000" stroke-width="5"/>
+    <ellipse cx="53" cy="24" rx="22" ry="9" fill="#FFF3D6" stroke="#000" stroke-width="4"/>
+    <ellipse cx="53" cy="24" rx="10" ry="4" fill="#6B3A10"/>
+    <circle cx="40" cy="64" r="10" fill="#FFF" stroke="#000" stroke-width="4"/><circle cx="40" cy="64" r="2.6" fill="#000"/>
+    <circle cx="66" cy="64" r="10" fill="#FFF" stroke="#000" stroke-width="4"/><circle cx="66" cy="64" r="2.6" fill="#000"/>
+    <line x1="45" y1="86" x2="61" y2="86" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+    <path d="M96,42 Q106,54 96,62 Q86,54 96,42 Z" fill="#38BDF8" stroke="#000" stroke-width="3"/>
+  </g>
+  <g transform="translate(420,196)">
+    <polygon points="18,36 28,4 48,32" fill="#F472B6" stroke="#000" stroke-width="5"/>
+    <polygon points="74,32 94,4 104,36" fill="#F472B6" stroke="#000" stroke-width="5"/>
+    <rect x="14" y="30" width="94" height="102" rx="34" fill="#F472B6" stroke="#000" stroke-width="5"/>
+    <circle cx="44" cy="70" r="11" fill="#FFF" stroke="#000" stroke-width="4"/><circle cx="44" cy="70" r="2.6" fill="#000"/>
+    <circle cx="78" cy="70" r="11" fill="#FFF" stroke="#000" stroke-width="4"/><circle cx="78" cy="70" r="2.6" fill="#000"/>
+    <line x1="52" y1="92" x2="70" y2="92" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
